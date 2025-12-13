@@ -1,16 +1,22 @@
 from django.urls import path
-import product.views as fv
+from .views import (
+    CategoryListCreateView,
+    CategoryDetailView,
+    ProductListCreateView,
+    ProductDetailView,
+    ReviewListCreateView,
+    ReviewDetailView,
+    ProductsWithReviewsView,
+)
 
 urlpatterns = [
-    
-    path("/categories/", fv.category_list),
-    path("/categories/<int:id>/", fv.category_detail),
+    path("categories/", CategoryListCreateView.as_view()),
+    path("categories/<int:id>/", CategoryDetailView.as_view()),
 
-    path("/products/", fv.product_list),
-    path("/products/<int:id>/", fv.product_detail),
+    path("products/", ProductListCreateView.as_view()),
+    path("products/<int:id>/", ProductDetailView.as_view()),
+    path("products/reviews/", ProductsWithReviewsView.as_view()),
 
-    path("/reviews/", fv.review_list),
-    path("/reviews/<int:id>/", fv.review_detail),
-
-
+    path("reviews/", ReviewListCreateView.as_view()),
+    path("reviews/<int:id>/", ReviewDetailView.as_view()),
 ]

@@ -5,10 +5,8 @@ from .serializers import (
     CategorySerializer,
     ProductSerializer,
     ReviewSerializer,
-    ProductReviewsSerializer
+    ProductReviewsSerializer,
 )
-
-
 
 class CategoryListAPIView(generics.ListAPIView):
     serializer_class = CategorySerializer
@@ -24,8 +22,6 @@ class CategoryDetailAPIView(generics.RetrieveAPIView):
     serializer_class = CategorySerializer
     lookup_field = 'id'
 
-
-
 class ProductListAPIView(generics.ListAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
@@ -36,8 +32,6 @@ class ProductDetailAPIView(generics.RetrieveAPIView):
     serializer_class = ProductSerializer
     lookup_field = 'id'
 
-
-# отзывы и средний рейтинг
 class ProductReviewsAPIView(generics.ListAPIView):
     serializer_class = ProductReviewsSerializer
 
@@ -45,7 +39,6 @@ class ProductReviewsAPIView(generics.ListAPIView):
         return Product.objects.annotate(
             rating=Avg('reviews__stars')
         ).prefetch_related('reviews')
-
 
 class ReviewListAPIView(generics.ListAPIView):
     queryset = Review.objects.all()
